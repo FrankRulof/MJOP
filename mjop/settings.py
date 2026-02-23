@@ -89,24 +89,16 @@ WSGI_APPLICATION = 'mjop.wsgi.application'
 # Prefer a local sqlite3 DB for quick local runs when the bundled
 # `db.sqlite3` exists or when the `USE_SQLITE` env var is set. Otherwise
 # fall back to the project's PostgreSQL config.
-if os.environ.get("USE_SQLITE") or os.path.exists(os.path.join(BASE_DIR, "db.sqlite3")):
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
-        }
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'mjop_db',
+        'USER': 'mjop_user',
+        'PASSWORD': 'ticuser',
+        'HOST': '127.0.0.1',
+        'PORT': '5432',
     }
-else:
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.postgresql',
-            'NAME': 'mjop_db',
-            'USER': 'mjop_user',
-            'PASSWORD': 'ticuser',
-            'HOST': '127.0.0.1',
-            'PORT': '5432',
-        }
-    }
+}
 
 
 
